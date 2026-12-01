@@ -1,33 +1,31 @@
-# Cola multi-repositorio · 2026-11-25
+# Cola multi-repositorio · 2026-12-01
 
-Repos activos inventariados: **33** · unidades en cola: **68** · tope diario: **3**
+Repos activos inventariados: **33** · unidades en cola: **71** · tope diario: **3**
 
-## Turno de hoy (maximo 3, ritmo calmado)
+## Turno de hoy (máximo 3)
 
-1. **PR #68 · KYNYKOS_AI_Agent** — SEGURIDAD (HIGH), subida a mano al puesto 1 · https://github.com/JULIANJUAREZMX01/KYNYKOS_AI_Agent/pull/68
-   Inyeccion de argumentos en `git_operation`. Lista blanca del primer token con `shlex.split`, valida `repo_path` y bloquea `-c`, `--config-env`, `--upload-pack`, `--receive-pack`, `--exec-path`. 4 archivos, +111/−8, `clean`. Decision: **corregir**.
-   Pendiente: `arg.startswith("-c")` bloquea tambien `git diff --cached` (falso positivo); faltan pruebas de bypass (`git -c core.fsmonitor=`, `--upload-pack=`, `repo_path` con `../`). Consolidar aqui y cerrar #60, #62, #66 y #49.
-   Nota: el script lo dejo en la posicion 29 de 68 por peso de edad. Septimo dia consecutivo subiendolo a mano.
+1. **[PR #68] JULIANJUAREZMX01/KYNYKOS_AI_Agent** — SEGURIDAD (HIGH): Fix argument injection in `git_operation`
+   https://github.com/JULIANJUAREZMX01/KYNYKOS_AI_Agent/pull/68
+   Estado: open, `clean`, +111/−8, 4 archivos. Único CI: `memoria` en verde.
+   Decisión: **corregir**. Cuatro PRs abiertos del mismo defecto (#49, #60, #62, #66). Consolidar en #68, cerrar los otros tres y añadir casos de bypass antes del merge.
 
-2. **PR #15 · cantabria-pms-demo** — REMEDIACION DE SEGURIDAD · https://github.com/JULIANJUAREZMX01/cantabria-pms-demo/pull/15
-   `astro` 7.4.2 → 7.4.13. Cierra las 2 alertas abiertas de Dependabot: media (endpoint `/_image` de `@astrojs/node`) y baja (XSS por inyeccion de atributos en nombres de etiqueta dinamicos). 2 archivos, +1263/−325, todo lockfile. Decision: **corregir** (cambio respecto de ayer, que era aprobar).
-   **Nuevo hoy:** el PR ya no esta `clean`, esta `unstable`. El job `verify` falla en el paso **Tipos (astro check, TypeScript estricto)**: la 7.4.13 rompe el chequeo estricto. No se mergea hasta arreglar los tipos o fijar 7.4.7 (primer parche de la alerta media).
-   **Hallazgo:** el check `memoria` tambien falla, pero por un falso positivo. `memoria-guardian.yml` matchea el autor contra `sentinel|bolt|palette|...|bot` y `dependabot[bot]` cae ahi, asi que exige entrada en `docs/agentes/MEMORIA.md` a un bump de dependencias. **Todo PR de Dependabot va a fallar ese check siempre.** Fix: excluir `dependabot[bot]` del regex o saltar el job si el autor es bot de dependencias.
+2. **[PR #15] JULIANJUAREZMX01/cantabria-pms-demo** — REMEDIACIÓN: bump astro 7.4.2 → 7.4.13
+   https://github.com/JULIANJUAREZMX01/cantabria-pms-demo/pull/15
+   Estado: `verify` FALLA (astro check / TypeScript estricto); `memoria` falla por falso positivo del guardián (regex incluye `bot`, todo PR de Dependabot falla siempre).
+   Decisión: **corregir**. No mergear hasta arreglar tipos y el guardián.
 
-3. **PR #127 · MueveRepartoEnCancun-** · https://github.com/sistemascancunjefe-ai/MueveRepartoEnCancun-/pull/127
-   Pruebas para `session.ts`, 1 archivo, +177, sin tocar desde el 4 de abril. GitHub lo da `dirty`. Decision: **corregir** (rebase y reejecutar suite).
+3. **[PR #127] sistemascancunjefe-ai/MueveRepartoEnCancun-** — pruebas para `session.ts`
+   https://github.com/sistemascancunjefe-ai/MueveRepartoEnCancun-/pull/127
+   Estado: `dirty` (conflicto contra `main`), +177, 1 archivo, 241 días.
+   Decisión: **corregir**. Rebase y reejecutar la suite.
 
-## Fuera del turno
-- **PR #1 · asio-platform** — `clean`, pero el arreglo son 2 lineas envueltas en +5636/−14 de 9 archivos (artefactos `.netlify` + sitemap). **Posponer** por quinta vez: que rehaga el diff minimo y meta `.netlify/` al `.gitignore`.
-- **PR #43 · KYNYKOS_AI_Agent** — `dirty` desde el 20 de abril, fuera por conflicto aunque el script lo puso en el top 3.
-- **#16 y #17 · cantabria-pms-demo** — bumps triviales (`vitest`, `gsap`), entran despues de #15.
-- **`pages.yml` de cantabria-pms-demo** — el job `build` de Pages falla en `main` desde el 24 nov. `main` esta rojo, no solo el PR. Revisar aparte.
+## Alerta de seguridad (fuera del ranking)
 
-## Altas (48 h)
-- ISSUE `JULIANJUAREZMX01.github.io#6` · Turno sentinel 2026-11-24
-- ISSUE `KynicOS#11` · Turno sentinel 2026-11-24
+- Portafolio `JULIANJUAREZMX01.github.io`: **18 alertas Dependabot**, 1 crítica, 6 altas, 7 medias, 4 bajas (astro 13, sharp 3, zod 1, esbuild 1). Sin tocar desde meses.
+- El script no tiene criterio de severidad: ordena por edad. El PR #68 (HIGH, 20 días) quedó en posición 29 de 71 y se elevó a mano.
 
-## Nota de proceso
-`scripts/cola.py` sigue sin criterio de severidad: ordena por edad, por eso el HIGH de 14 dias cae en la posicion 29 de 68. Fix pendiente: detectar `sentinel|security|CVE` con peso dominante.
+## Fuera de turno
 
-Sin PRs abiertos ni merges en esta corrida.
+- `KYNYKOS_AI_Agent#43` — `dirty` desde abril, no mergeable.
+- `asio-platform#1` — pospuesto por sexta vez: diff de +5,636/−14 para un arreglo de dos líneas.
+- `MueveRepartoEnCancun-#129` — `clean` pero su objetivo (build Render) no es verificable: Render sigue suspendido por billing.
