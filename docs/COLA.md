@@ -20,6 +20,13 @@ Repos activos inventariados: **33** · unidades en cola: **73** · tope diario: 
 - `KYNYKOS_AI_Agent#43` · `dirty` desde el 20 de abril, sin checks. Fuera del turno.
 - Dependabot portafolio: **2 alertas abiertas** (1 media, `astro` / `_image`; 1 baja, XSS en etiquetas dinámicas).
 
+### Altas (48 h)
+
+- `MueveCancun#609` · build(deps): update `geo` 0.33 → 0.34 en `/rust` (2026-12-07, Dependabot)
+- `cantabria-pms-demo#18` · chore(deps): bump `actions/setup-node` 7.1.0 → 7.2.0 (2026-12-06, Dependabot)
+
+Ninguna entra al turno: ambas son bumps triviales y el tope es 3.
+
 ## Esperando turno (70)
 
 - JULIANJUAREZMX01/KYNYKOS_AI_Agent #43 · ⚡ Use asyncio.to_thread for explorer index saving (231 d)
