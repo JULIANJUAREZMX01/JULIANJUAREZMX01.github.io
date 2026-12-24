@@ -1,0 +1,58 @@
+---
+import Base from '@/layouts/Base.astro';
+import { Content as Caso } from '@/data/tni-aurora.md';
+
+const familias = [
+  ['Bebidas', '#963e43'],
+  ['Tamales', '#d9ab44'],
+  ['Guajolotas', '#d97838'],
+  ['Chilaquiles', '#ba303b'],
+  ['Banderillas galácticas', '#c54c29'],
+  ['Bajones de mi panadero', '#c29b63'],
+];
+---
+<Base title="TNI + Repostería Aurora · JAJA.DEV" description="Caso de estudio DACC: arquitectura de dos vitrinas, registro ADR, procedimientos de operación y evidencia verificable.">
+  <main class="wrap">
+    <p class="migaja"><a href="/#proyectos">← Volver al portafolio</a></p>
+    <section class="bloque">
+      <p class="kicker">Caso de estudio · Comercio local · 24-dic-2026</p>
+      <h1>TNI + Repostería Aurora</h1>
+      <p class="intro">De la operación física al comercio digital. Dos vitrinas verificadas en demo, una arquitectura compartida y una experiencia de entrega diseñada por categoría.</p>
+      <div class="detalle-metricas">
+        <div class="metrica-item"><span class="mono">Vitrinas demo</span><b>2</b></div>
+        <div class="metrica-item"><span class="mono">Pipelines exitosos</span><b>2</b></div>
+        <div class="metrica-item"><span class="mono">Familias</span><b>6</b></div>
+        <div class="metrica-item"><span class="mono">Diseños QR y decorativos</span><b>12</b></div>
+      </div>
+      <div class="detalle-grid">
+        <article class="panel">
+          <h2>Identidad visual</h2>
+          <img class="mascota" src="/evidencia/tni-mascotas.webp" alt="Fantasma chef y marciano en platillo volador, con una torta ilustrada. Boceto de identidad." width="480" height="480" loading="lazy" />
+          <p class="intro-chico">Concepto visual generado con asistencia de IA. No representa una fotografía de un producto.</p>
+        </article>
+        <article class="panel">
+          <h2>Paleta de colección</h2>
+          <p class="intro-chico">Seis identidades cromáticas para distinguir las familias, sin alterar el logotipo.</p>
+          <ul class="paleta">{familias.map(([nombre, color]) => <li><span style={`background:${color}`} aria-hidden="true" class="muestra"></span>{nombre}</li>)}</ul>
+          <p class="tags"><span class="tag">8 ADR</span><span class="tag">Demo verificada</span><span class="tag">Pago pendiente</span></p>
+        </article>
+      </div>
+      <article class="caso"><Caso /></article>
+    </section>
+  </main>
+</Base>
+<style>
+  .mascota { display: block; max-width: min(100%, 290px); height: auto; margin: 0 auto; }
+  .paleta { list-style: none; padding: 0 !important; }
+  .paleta li { display: flex; gap: .7rem; align-items: center; min-height: 2.25rem; }
+  .muestra { width: 1.5rem; height: 1.5rem; border: 1px solid var(--line); border-radius: 50%; flex: none; }
+  .caso { overflow-wrap: anywhere; line-height: 1.7; }
+  .caso :global(h3) { color: var(--oro); font-size: 1.28rem; margin-top: 2.2rem; }
+  .caso :global(p), .caso :global(li) { color: var(--muted); }
+  .caso :global(a) { text-decoration: underline; text-underline-offset: .18em; }
+  .caso :global(pre) { max-width: 100%; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); padding: 1rem; border-radius: 12px; font-size: .78rem; }
+  .caso :global(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1rem 0; }
+  .caso :global(th), .caso :global(td) { padding: .6rem .7rem; border: 1px solid var(--line); text-align: left; min-width: 8rem; vertical-align: top; }
+  .caso :global(th) { color: var(--oro); background: var(--panel); }
+  .caso :global(td) { color: var(--muted); font-size: .92rem; }
+</style>
