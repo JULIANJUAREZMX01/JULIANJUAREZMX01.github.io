@@ -16,6 +16,7 @@ const graph = JSON.stringify(pageGraph(path, title, description)).replace(/</g, 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {!utility && <link rel="alternate" type="text/plain" href={SITE + '/llms.txt'} title="Guía de contenido del portafolio" />}
     {!utility && <script is:inline type="application/ld+json" set:html={graph} />}
     <meta name="theme-color" content="#070d18" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
