@@ -1,0 +1,5 @@
+# Contenido público. Sin cambio de política de entrenamiento frente a antes.
+User-agent: *
+Allow: /
+
+Sitemap: https://julianjuarezmx01.github.io/sitemap.xml
