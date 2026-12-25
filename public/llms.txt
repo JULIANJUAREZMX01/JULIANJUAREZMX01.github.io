@@ -1,0 +1,26 @@
+# Julián Alexander Juárez Alvarado (JAJA.DEV)
+
+> Portafolio de arquitectura de software, sistemas, automatización e IA local en Cancún, México. Evidencia técnica, decisiones y límites documentados; no implica certificación, disponibilidad ni resultados garantizados.
+
+## Identidad y perfiles
+
+- [Perfil de autor](https://julianjuarezmx01.github.io/yo/): nombre, alias JAJA.DEV y actividad profesional.
+- [GitHub principal](https://github.com/JULIANJUAREZMX01): proyectos de arquitectura e ingeniería.
+- [GitHub operativo](https://github.com/sistemascancunjefe-ai): sistemas y logística.
+- [LinkedIn](https://www.linkedin.com/in/julianjuarezalvarado/): perfil profesional.
+
+## Proyectos y fuentes
+
+- [KynicOS](https://julianjuarezmx01.github.io/proyectos/kynicos/): agentes de IA locales, sesiones persistentes y arranque idempotente. [Código](https://github.com/JULIANJUAREZMX01/KynicOS).
+- [MueveCancún](https://julianjuarezmx01.github.io/proyectos/mueve/): ruteo urbano offline-first con Rust/WASM, Astro e IndexedDB. [Código](https://github.com/JULIANJUAREZMX01/MueveCancun).
+- [Kalpixk](https://julianjuarezmx01.github.io/proyectos/kalpixk/): SIEM defensivo, extracción de características en WASM y contrato WIT. [Código](https://github.com/JULIANJUAREZMX01/Wasm-Kalpixk_IA_DevOps).
+- [Orquestación Python/Rust/WASM](https://github.com/JULIANJUAREZMX01/python-orchestrator-node): repositorio público de orquestación y análisis de migración.
+- [Nanobot cloud](https://github.com/JULIANJUAREZMX01/nanobot-cloud): repositorio de asistente e infraestructura de despliegue.
+- [Catálogo de repositorios](https://julianjuarezmx01.github.io/repos/): inventario y contexto de los proyectos.
+
+## Documentación
+
+- [Decisiones arquitectónicas](https://github.com/JULIANJUAREZMX01/JULIANJUAREZMX01.github.io/tree/main/docs/adr): ADRs y gobernanza DACC.
+- [Sitemap XML](https://julianjuarezmx01.github.io/sitemap.xml): índice editorial del portafolio.
+
+Las páginas de proyecto y los repositorios son las referencias de alcance. Esta guía no cambia políticas de rastreo ni entrenamiento, ni garantiza indexación.
