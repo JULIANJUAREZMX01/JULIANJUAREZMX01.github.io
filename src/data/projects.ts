@@ -27,6 +27,22 @@ export const PROYECTOS: Proyecto[] = [
     metrica: '329 commits · 15 ADRs · 42 pruebas · 8 QRs',
   },
   {
+    slug: 'tni-aurora',
+    nombre: 'TNI + Repostería Aurora',
+    tipo: 'Comercio local · Cocina fantasma · DACC',
+    resumen:
+      'Dos vitrinas estáticas independientes con catálogo compartido y un sistema operativo de oferta, diseño, empaque y despacho. Caso de estudio documentado con ADR, evidencias y límites de la demostración.',
+    stack: ['GitHub Pages', 'GitHub Actions', 'API gestionada', 'QR', 'Diseño modular'],
+    estado: 'vivo',
+    estadoDetalle: 'Demo · Pages',
+    enlaces: [
+      { label: 'Caso de estudio', href: '/proyectos/tni-aurora/' },
+      { label: 'TNI · demo', href: 'https://julianjuarezmx01.github.io/tni-bajontime/' },
+      { label: 'Aurora · demo', href: 'https://julianjuarezmx01.github.io/tni-aborol/' },
+    ],
+    metrica: '2 vitrinas · 8 ADR · 6 categorías · 12 diseños',
+  },
+  {
     slug: 'muevecancun',
     nombre: 'MueveCancún',
     tipo: 'Movilidad · PWA offline-first',
