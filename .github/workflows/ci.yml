@@ -13,3 +13,4 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: node scripts/verify-nexus-wasm.mjs
+      - run: node scripts/verify-nexus-sac.mjs
