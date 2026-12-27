@@ -1,0 +1,52 @@
+---
+import Base from '@/layouts/Base.astro';
+import '@/styles/nexus-lab.css';
+const proyectos = [
+  { id: 'jaja', nombre: 'JAJA.DEV', tipo: '01 · Archivo raíz', detalle: 'Fuentes públicas y decisiones versionadas.', href: '/archivo/' },
+  { id: 'kynicos', nombre: 'KynicOS', tipo: '02 · Agentes locales', detalle: 'Orquestación y auditoría descritas en documentación técnica.', href: '/proyectos/kynicos/' },
+  { id: 'mueve', nombre: 'MueveCancún', tipo: '03 · Movilidad', detalle: 'Astro, Rust/WASM y estrategia offline-first, con límites documentados.', href: '/proyectos/mueve/' },
+  { id: 'kalpixk', nombre: 'Kalpixk', tipo: '04 · Seguridad', detalle: 'Análisis defensivo local con contratos WASM.', href: '/proyectos/kalpixk/' },
+  { id: 'cantabria', nombre: 'Cantabria PMS', tipo: '05 · Hospitalidad', detalle: 'Caso técnico de digitalización y arquitectura estática.', href: '/proyectos/cantabria/' },
+  { id: 'tni', nombre: 'TNI / Aurora', tipo: '06 · Operación', detalle: 'Caso de catálogo, inventario y gobernanza de operación.', href: '/proyectos/tni-aurora/' },
+];
+---
+<Base title="Nexus visual · JAJA.DEV" description="Cartografía técnica interactiva de proyectos y fuentes públicas, con animación local y navegación accesible.">
+  <main class="nexus-lab" id="nexus-lab">
+    <a class="nx-skip" href="#mapa">Ir al mapa de proyectos</a>
+    <nav class="nx-nav" aria-label="Nexus"><a href="/">JAJA.DEV <b>//</b> UNT</a><a href="/archivo/">Archivo</a><a href="#mapa">Nexus</a></nav>
+    <header class="nx-hero">
+      <canvas id="nx-flow" aria-hidden="true"></canvas>
+      <div class="nx-stickers" aria-hidden="true">
+        <span>🔥 FIRE ON SERVER</span>
+        <span>↯ EDGE / LOCAL</span>
+        <span>DEV LAB · RUST / WASM</span>
+      </div>
+      <p class="nx-label">LABORATORIO / 2026</p>
+      <h1>Sistemas que siguen <em>vivos.</em></h1>
+      <p>Cartografía interactiva de proyectos, decisiones y evidencia. Hiperbólico en arte, preciso en hechos.</p>
+      <p id="nx-engine" class="nx-engine">Motor visual: JavaScript · local</p>
+      <a class="nx-cta" href="#mapa">Explorar el Nexus ↓</a>
+    </header>
+    <section id="mapa" class="nx-section">
+      <p class="nx-label">01 / Cartografía técnica</p>
+      <h2>El nexo de los sistemas</h2>
+      <p>Selecciona un nodo o abre la ficha directamente. Las capacidades descritas no son pruebas independientes de producción.</p>
+      <div class="nx-map">
+        <div class="nx-nodes" role="group" aria-label="Proyectos">
+          {proyectos.map(p => <button type="button" data-nx-button={p.id} aria-controls={'nx-'+p.id} aria-pressed={p.id === 'jaja'}>{p.nombre}<small>{p.tipo}</small></button>)}
+        </div>
+        <div class="nx-panels">
+          {proyectos.map(p => (
+            <article class="nx-panel" id={'nx-'+p.id} data-nx-panel={p.id}>
+              <p class="nx-label">{p.tipo}</p><h3>{p.nombre}</h3>
+              <p>{p.detalle}</p><a href={p.href}>Abrir ficha pública ↗</a>
+            </article>
+          ))}
+        </div>
+      </div>
+      <noscript><p>La selección y animación requieren JavaScript. Todas las fichas permanecen disponibles.</p></noscript>
+    </section>
+    <footer class="nx-footer"><a href="/">Volver al portafolio</a> · <a href="/archivo/">Método H / D / NV</a></footer>
+  </main>
+  <script>import '@/client/nexus-lab';</script>
+</Base>
