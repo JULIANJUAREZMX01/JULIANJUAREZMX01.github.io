@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import NexusSac from '@/components/NexusSac.astro';
 import '@/styles/nexus-lab.css';
 const proyectos = [
   { id: 'jaja', nombre: 'JAJA.DEV', tipo: '01 · Archivo raíz', detalle: 'Fuentes públicas y decisiones versionadas.', href: '/archivo/' },
@@ -13,7 +14,7 @@ const proyectos = [
 <Base title="Nexus visual · JAJA.DEV" description="Cartografía técnica interactiva de proyectos y fuentes públicas, con animación local y navegación accesible.">
   <main class="nexus-lab" id="nexus-lab">
     <a class="nx-skip" href="#mapa">Ir al mapa de proyectos</a>
-    <nav class="nx-nav" aria-label="Nexus"><a href="/">JAJA.DEV <b>//</b> UNT</a><a href="/archivo/">Archivo</a><a href="#mapa">Nexus</a></nav>
+    <nav class="nx-nav" aria-label="Nexus"><a href="/">JAJA.DEV <b>//</b> UNT</a><a href="/archivo/">Archivo</a><a href="#mapa">Nexus</a><a href="#sac">SAC demo</a></nav>
     <header class="nx-hero">
       <canvas id="nx-flow" aria-hidden="true"></canvas>
       <div class="nx-stickers" aria-hidden="true">
@@ -46,6 +47,7 @@ const proyectos = [
       </div>
       <noscript><p>La selección y animación requieren JavaScript. Todas las fichas permanecen disponibles.</p></noscript>
     </section>
+    <NexusSac />
     <footer class="nx-footer"><a href="/">Volver al portafolio</a> · <a href="/archivo/">Método H / D / NV</a></footer>
   </main>
   <script>import '@/client/nexus-lab';</script>

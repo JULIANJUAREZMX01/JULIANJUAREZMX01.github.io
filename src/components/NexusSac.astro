@@ -1,0 +1,35 @@
+<section class="nx-section nx-sac" id="sac" aria-labelledby="sac-title">
+  <p class="nx-label">02 / SAC · laboratorio local</p>
+  <h2 id="sac-title">De entrada a evidencia</h2>
+  <p>Simulación ficticia de reserva compartida de 6 piezas. No hay pedidos, inventario real, persistencia, red ni concurrencia. Dos decisiones sucesivas ilustran la regla de no sobreventa.</p>
+  <p class="sac-stock">Stock simulado disponible: <output id="sac-stock" aria-live="polite">6</output> / 6</p>
+  <div class="sac-actions" role="group" aria-label="Acciones de demostración">
+    <button disabled type="button" data-sac="A">A · Aborol, 4 piezas</button>
+    <button disabled type="button" data-sac="B">B · Aurora, 3 piezas</button>
+    <button disabled type="button" data-sac="C">C · Aurora, 7 piezas</button>
+    <button disabled type="button" data-sac="cancel-A">Cancelar A</button>
+    <button disabled type="button" data-sac="cancel-B">Cancelar B</button>
+    <button disabled type="button" data-sac="reset">Reiniciar</button>
+  </div>
+  <p>Repetir una orden o cancelación no vuelve a descontar ni reponer piezas. Los rechazos quedan registrados; usa Reiniciar para una nueva prueba.</p>
+  <ol class="sac-flow" aria-label="Etapas del modelo">
+    <li>01 Entrada</li><li>02 Validación</li><li>03 Reserva</li><li>04 Evidencia</li>
+  </ol>
+  <div role="log" aria-label="Bitácora de simulación" aria-live="polite">
+    <ol id="sac-log"><li>Reiniciado · 6 piezas ficticias disponibles.</li></ol>
+  </div>
+  <noscript><p>Activa JavaScript para simular. No se ejecuta ninguna acción de venta.</p></noscript>
+</section>
+<script>import '@/client/nexus-sac';</script>
+<style>
+  .nx-sac { border-top:1px solid var(--nx-line); }
+  .sac-stock { color:var(--nx-gold); font-weight:bold; }
+  .sac-stock output { font-size:2rem; color:var(--nx-gold); }
+  .sac-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:.6rem; }
+  .sac-actions button { min-height:48px; text-align:left; padding:.75rem; border-radius:.6rem; border:1px solid var(--nx-line); background:var(--nx-panel); color:var(--nx-fg); font:inherit; }
+  .sac-actions button:disabled { opacity:.55; }
+  .sac-actions button:enabled { cursor:pointer; }
+  .sac-flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:.5rem; padding:0; list-style:none; }
+  .sac-flow li { border-left:3px solid var(--nx-aqua); background:var(--nx-panel); padding:.8rem; }
+  #sac-log { max-height:16rem; overflow:auto; padding:1rem 2rem; border:1px solid var(--nx-line); background:var(--nx-panel); color:var(--nx-fg); }
+</style>
