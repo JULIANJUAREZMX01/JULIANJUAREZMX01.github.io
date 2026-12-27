@@ -1,4 +1,4 @@
-import { jsFlow } from './nexus-vector';
+import { jsFlow, loadFlow } from './nexus-vector';
 
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-nx-button]')];
 const panels = [...document.querySelectorAll<HTMLElement>('[data-nx-panel]')];
@@ -15,7 +15,14 @@ const canvas = document.querySelector<HTMLCanvasElement>('#nx-flow');
 const ctx = canvas?.getContext('2d');
 if (canvas && ctx) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const engine = jsFlow;
+  let engine = jsFlow;
+  void loadFlow().then(result => {
+    engine = result.engine;
+    const label = document.querySelector<HTMLElement>('#nx-engine');
+    if (label) label.textContent = result.mode === 'wasm'
+      ? 'Motor visual: Rust compilado a WASM · local'
+      : 'Motor visual: JavaScript · fallback local';
+  });
   const particles = Array.from({ length: 88 }, () => ({ x: Math.random(), y: Math.random() }));
   let width = 1, height = 1, frame = 0, previous = 0;
   function resize() {
