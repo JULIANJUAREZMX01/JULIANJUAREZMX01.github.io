@@ -29,5 +29,33 @@
     "bytes": 8371938,
     "sha256": "0d079b87129ec591499b8f202ae29c60916d5ccf9eff3bbb7f4b71af58da46c3",
     "variant": 3
+  },
+  {
+    "title": "La Cima Asumo",
+    "file": "la-cima-asumo-52ce4f36.mp4",
+    "durationSeconds": 103.167,
+    "bytes": 6596222,
+    "sha256": "52ce4f36bf7ba324963c23c3ff966c800c00a4811fec8fafd1511876f737721d"
+  },
+  {
+    "title": "Gramo es Ley",
+    "file": "gramo-es-ley-9275e285.mp4",
+    "durationSeconds": 173.567,
+    "bytes": 9527743,
+    "sha256": "9275e285b172ce5d7d6c64bd5b7313e2cc5dada6f85e41b125a79e0794190730"
+  },
+  {
+    "title": "Contra el patrón",
+    "file": "contra-el-patron-3a6e63dd.mp4",
+    "durationSeconds": 202.533,
+    "bytes": 13101585,
+    "sha256": "3a6e63dd759483ed750a591a37ef008cb17da3bbf3788e1f66d7ca004a197651"
+  },
+  {
+    "title": "La cueva de mis miedos",
+    "file": "la-cueva-de-mis-miedos-89d69cf4.mp4",
+    "durationSeconds": 194.933,
+    "bytes": 11134360,
+    "sha256": "89d69cf4064ff1e2b55a73b9514a52f1bfb7b160cfb1372ed1152491cb2c76b3"
   }
 ]
