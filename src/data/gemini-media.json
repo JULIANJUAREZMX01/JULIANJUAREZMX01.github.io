@@ -57,5 +57,40 @@
     "durationSeconds": 194.933,
     "bytes": 11134360,
     "sha256": "89d69cf4064ff1e2b55a73b9514a52f1bfb7b160cfb1372ed1152491cb2c76b3"
+  },
+  {
+    "title": "Tiempo en el templo",
+    "file": "tiempo-en-el-templo-5be1e731.mp4",
+    "durationSeconds": 193.5,
+    "bytes": 9618923,
+    "sha256": "5be1e731ffee1e09e3b716463cf0413004db8ad5176322c8d7658d6175712556"
+  },
+  {
+    "title": "Templo mi cuerpo",
+    "file": "templo-mi-cuerpo-8b58a4fb.mp4",
+    "durationSeconds": 173.567,
+    "bytes": 9362626,
+    "sha256": "8b58a4fb757c8d109968d2dac3e94ab8d6fe22e87f385694f836096d9e5dc210"
+  },
+  {
+    "title": "Muerdo, no aviso",
+    "file": "muerdo-no-aviso-6034b28a.mp4",
+    "durationSeconds": 299.733,
+    "bytes": 15768066,
+    "sha256": "6034b28a5b43efddceab52bf5cbb12c90d906db6170f2d32948a3a173a919b25"
+  },
+  {
+    "title": "Reina de la Brecha",
+    "file": "reina-de-la-brecha-3a94f225.mp4",
+    "durationSeconds": 102.9,
+    "bytes": 7833462,
+    "sha256": "3a94f225a0c46fe84caf67ab5d61428ed0d8ae18e8d78954f7e76f1c7215c4fd"
+  },
+  {
+    "title": "Cuerpo sagrado",
+    "file": "cuerpo-sagrado-60c06489.mp4",
+    "durationSeconds": 173.933,
+    "bytes": 8172332,
+    "sha256": "60c064896235b413f0d9d049a33cb732645922b05c0200572f895651e1367261"
   }
 ]
