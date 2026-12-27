@@ -28,10 +28,10 @@ export const PROYECTOS: Proyecto[] = [
   },
   {
     slug: 'tni-aurora',
-    nombre: 'TNI + Repostería Aurora',
+    nombre: 'Bróker de tiendas para Uber Eats y venta directa',
     tipo: 'Comercio local · Cocina fantasma · DACC',
     resumen:
-      'Dos vitrinas estáticas independientes con catálogo compartido y un sistema operativo de oferta, diseño, empaque y despacho. Caso de estudio documentado con ADR, evidencias y límites de la demostración.',
+      'TNI, Aurora, Aborol y Cruzito City comparten una cocina. Diseñé cómo reservar existencias, coordinar pedidos y conciliar cada canal. El caso distingue la operación de TNI de las integraciones previstas.',
     stack: ['GitHub Pages', 'GitHub Actions', 'API gestionada', 'QR', 'Diseño modular'],
     estado: 'vivo',
     estadoDetalle: 'Demo · Pages',
@@ -40,7 +40,7 @@ export const PROYECTOS: Proyecto[] = [
       { label: 'TNI · demo', href: 'https://julianjuarezmx01.github.io/tni-bajontime/' },
       { label: 'Aurora · demo', href: 'https://julianjuarezmx01.github.io/tni-aborol/' },
     ],
-    metrica: '2 vitrinas · 8 ADR · 6 categorías · 12 diseños',
+    metrica: '4 marcas en diseño · 1 cocina · 2 vitrinas demo',
   },
   {
     slug: 'muevecancun',
