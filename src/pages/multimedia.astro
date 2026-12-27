@@ -1,11 +1,26 @@
 ---
 import Base from '@/layouts/Base.astro';
+import geminiMedia from '@/data/gemini-media.json';
 
-type Work = { title: string; kind: 'audio' | 'video'; format: 'MP3' | 'MP4'; duration: string; src: string };
+type Work = { title: string; kind: 'audio' | 'video'; format: 'MP3' | 'MP4'; duration: string; src: string; source?: 'Gemini'; sha256?: string; bytes?: number };
+function durationLabel(seconds: number) {
+  const rounded = Math.round(seconds);
+  return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, '0')}`;
+}
 const works: Work[] = [
   { title: 'El rey del asfalto', kind: 'audio', format: 'MP3', duration: '2:35', src: '/multimedia/el_rey_del_asfalto.mp3' },
   { title: 'Architects of the End', kind: 'audio', format: 'MP3', duration: '3:02', src: '/multimedia/architects_of_the_end%20(1).mp3' },
   { title: 'Vidrios polarizados', kind: 'video', format: 'MP4', duration: '1:27', src: '/multimedia/vidrios_polarizados.mp4' },
+  ...geminiMedia.map((entry): Work => ({
+    title: 'variant' in entry ? `${entry.title} · Versión ${entry.variant}` : entry.title,
+    kind: 'video',
+    format: 'MP4',
+    duration: durationLabel(entry.durationSeconds),
+    src: '/multimedia/' + entry.file,
+    source: 'Gemini',
+    sha256: entry.sha256,
+    bytes: entry.bytes,
+  })),
 ];
 ---
 <Base title="Multimedia · DIÓJAJAS / KYNOS 24K · JAJA.DEV" description="Archivo de obras audiovisuales, música y experimentos creativos de DIÓJAJAS / KYNOS 24K, vinculado al portafolio JAJA.DEV. Fuentes separadas y reproducción bajo demanda.">
@@ -19,25 +34,33 @@ const works: Work[] = [
     </header>
     <section aria-labelledby="obras">
       <h2 id="obras">Colección disponible</h2>
-      <p>Archivos aportados por el autor en su Biblioteca ChatGPT. Son una muestra de respaldo, no una exportación de Gemini. Esta publicación no certifica de forma independiente la autoría musical.</p>
+      <p>Archivo seleccionado por el autor: tres muestras de Biblioteca ChatGPT y {geminiMedia.length} originales recuperados de Gemini. Las huellas SHA-256 acreditan la integridad del archivo recuperado, no certifican de forma independiente la autoría musical.</p>
       <div class="media-grid">
         {works.map(work => (
           <article class="media-card">
             <p class="label">{work.kind === 'audio' ? 'AUDIO' : 'VIDEO'} · {work.format} · {work.duration}</p>
             <h3>{work.title}</h3>
+            <p class="label">Origen: {work.source ?? 'Biblioteca ChatGPT'}</p>
             {work.kind === 'audio' ? (
               <audio controls preload="none" aria-label={'Escuchar ' + work.title}><source src={work.src} type="audio/mpeg" />Tu navegador no puede reproducir este audio.</audio>
             ) : (
               <video controls playsinline preload="none" aria-label={'Ver ' + work.title}><source src={work.src} type="video/mp4" />Tu navegador no puede reproducir este video.</video>
             )}
             <a href={work.src} download>Descargar archivo original</a>
+            {work.sha256 && (
+              <details class="integrity">
+                <summary>Integridad del archivo</summary>
+                <p>{work.bytes?.toLocaleString('es-MX')} bytes · SHA-256</p>
+                <code>{work.sha256}</code>
+              </details>
+            )}
           </article>
         ))}
       </div>
     </section>
     <section aria-labelledby="gemini" class="status">
       <h2 id="gemini">Colección Gemini</h2>
-      <p>Inventario inicial: 30 tarjetas multimedia en la biblioteca del autor. Las pistas se incorporarán únicamente cuando se hayan exportado y verificado sus archivos reales. No se publican enlaces privados ni reproductores de archivos no disponibles.</p>
+      <p>Inventario inicial: 30 tarjetas multimedia, 25 MP4 recuperados y verificados, cinco sin archivo recuperado. Esta selección incluye {geminiMedia.length} MP4 originales de Gemini; las obras no seleccionadas o pendientes de revisión de derechos se reservan fuera del sitio. No se publican enlaces privados ni reproductores de archivos no disponibles.</p>
       <p>El proyecto creativo utiliza los alias DIÓJAJAS y KYNOS 24K. Los renders, maquetas, versiones y masters se conservan como piezas diferenciadas; no se recrean originales ausentes.</p>
     </section>
   </main>
@@ -55,5 +78,7 @@ const works: Work[] = [
   audio, video { width: 100%; max-width: 100%; }
   video { background: #090d16; min-height: 10rem; }
   a { color: #7dd3fc; text-underline-offset: .18em; }
+  .integrity { font-size: .8rem; color: #cbd5e1; }
+  .integrity code { overflow-wrap: anywhere; }
   .status { border-top: 1px solid #334155; padding-top: 1rem; }
 </style>
