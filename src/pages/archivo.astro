@@ -1,98 +1,51 @@
 ---
 import Base from '@/layouts/Base.astro';
-
+const CORTE = '27 de diciembre de 2026';
 const CUENTAS = [
-  { u: 'JULIANJUAREZMX01', rol: 'Identidad personal y firmante', d: '22 repos públicos · 7 privados', href: 'https://github.com/JULIANJUAREZMX01' },
-  { u: 'sistemascancunjefe-ai', rol: 'Marca: JAJA DEV', d: '11 repos públicos', href: 'https://github.com/sistemascancunjefe-ai' },
-  { u: 'alexander24kx-cloud', rol: 'Cuenta de trabajo', d: 'Commits y revisiones en MueveCancun', href: 'https://github.com/alexander24kx-cloud' },
+  { u: 'JULIANJUAREZMX01', d: '25 repositorios públicos encontrados', tag: 'H', href: 'https://github.com/JULIANJUAREZMX01?tab=repositories' },
+  { u: 'sistemascancunjefe-ai', d: '11 repositorios públicos encontrados', tag: 'H', href: 'https://github.com/sistemascancunjefe-ai?tab=repositories' },
+  { u: 'alexander24kx-cloud', d: 'Vínculo declarado por el autor; recuento no verificado en este corte', tag: 'D', href: 'https://github.com/alexander24kx-cloud' },
 ];
-
-const MEDIDO = [
-  ['MueveCancun', '1,838 commits en main · Astro + Rust/WASM', 'MueveCancun'],
-  ['Cantabria PMS', '384 commits · Astro + Base44 + 5 idiomas', 'cantabria-pms-demo'],
-  ['Kalpixk SIEM', '385 commits · Python + Rust/WASM', 'Wasm-Kalpixk_IA_DevOps'],
-  ['SAC', 'Backend Python, privado', 'SAC'],
-  ['SAC_OS', 'Privado · 20 MB · 9 commits · creado 24-nov-2025', 'SAC_OS'],
+const FUENTES = [
+  { n: 'MueveCancún', repo: 'MueveCancun', rev: 'a357beb6028a6701048ed492638d37d0cd3685ec', d: 'README describe motor Rust/WASM, Astro SSR e IndexedDB; no garantiza mapa base offline.' },
+  { n: 'KynicOS', repo: 'KynicOS', rev: '5ec2f517299f78b1969b74199eb2f7dbb3d9964b', d: 'README define asistente operativo personal, arranque y memoria persistente; concierge es un modo opcional.' },
+  { n: 'Kalpixk', repo: 'Wasm-Kalpixk_IA_DevOps', rev: '95ce7d133c7dde8cb75fbdd650d088d7570f0b57', d: 'README declara SIEM defensivo y extracción WASM; métricas de rendimiento no reproducidas en este corte.' },
+  { n: 'Cantabria PMS', repo: 'cantabria-pms-demo', rev: '6d6d4aa1fcaa145cb1d7091c942c4b3db224407c', d: 'README documenta demo, gateway y cinco idiomas; operación real y seguridad del despliegue no se verificaron aquí.' },
+  { n: 'Nanobot cloud', repo: 'nanobot-cloud', rev: '4c2c129975582f6e4ce88536a59cdbfefdd2f350', d: 'README describe FastAPI, canales de agente y despliegue cloud; disponibilidad de producción no verificada.' },
+  { n: 'Python orchestrator', repo: 'python-orchestrator-node', rev: '3a637da245305698caea1e1957af1985f400331a', d: 'README describe auditorías y análisis de migración Rust/WASM, en fase de scaffold.' },
 ];
-
-const PRIVADOS = ['C2-PALLADIUM', 'cancunmueve', 'mdtranslator-copy', 'palladium-c2', 'SAC', 'SAC_OS', 'trs-cmu-c2-bares'];
-
-const ALIAS = ['lian', 'admjaja', 'lían Juárez', 'MEDICENLIAN'];
-
-const CRONO = [
-  ['1928', 'Se funda el Hotel Cantabria en Tulancingo. La digitalización llega 98 años después.', 'contexto'],
-  ['24-nov-2025', 'Nace SAC_OS, el repositorio privado que concentra el sistema de automatización de CEDIS.', 'H'],
-  ['2026', 'MueveCancún se convierte en el proyecto más trabajado: 1,838 commits y motor de rutas en Rust/WASM.', 'H'],
-  ['26-abr-2026', 'Último push a SAC_OS antes del cambio de ciclo.', 'H'],
-  ['24-oct-2026', 'Arranca la digitalización del Hotel Cantabria: PMS, landing en cinco idiomas y ocho códigos QR.', 'H'],
-  ['28-oct-2026', 'El portafolio sale de Render y pasa a GitHub Pages: estático, sin servidores, con ADR y calendario vivo.', 'H'],
-  ['29-oct-2026', 'Nace la Carta de Servicios de UNT y el gatillo QR con página de decisión.', 'H'],
-  ['1-nov-2026', 'Se publica el sitio de Sanaciones Cuánticas Energéticas y su video promocional.', 'H'],
-  ['3-nov-2026', 'Se adopta el Estándar de arquitectura AEI y se corrige el build roto de MueveCancun.', 'H'],
-];
+const ALIAS = ['JAJA.DEV', 'lian', 'admjaja', 'lían Juárez', 'MEDICENLIAN', 'UNT TEAM', 'Diógenes.dev'];
 ---
-<Base title="Archivo técnico · Julián Juárez / jaja.dev" description="Archivo verificable de identidades digitales, repositorios y proyectos de Julián Juárez Alvarado. Solo hechos documentados, sin datos sensibles.">
+<Base title="Archivo técnico · Julián Juárez / JAJA.DEV" description="Archivo técnico público con fuentes versionadas, declaraciones del autor y límites de verificación.">
   <main class="wrap">
     <section class="bloque">
-      <p class="kicker">Archivo técnico · estado al 3 de noviembre de 2026</p>
-      <h1>Julián Juárez Alvarado<br /><span class="apagado">jaja.dev</span></h1>
-      <p class="intro">Este archivo reúne lo que se puede probar sobre mi trabajo: cuentas, repositorios, líneas de código y fechas. Está escrito con tres etiquetas y sin adornos. Lo que no se puede probar, se dice que no se puede probar.</p>
-      <p class="aviso-archivo"><b>Método:</b> <span class="et h">H</span> hecho verificado contra la fuente · <span class="et d">D</span> declarado por el autor, sin verificación independiente · <span class="et nv">NV</span> no verificado o no consultado.</p>
-
-      <h2>Cuentas</h2>
+      <p class="kicker">Archivo técnico · corte {CORTE}</p>
+      <h1>Julián Alexander Juárez Alvarado<br /><span class="apagado">JAJA.DEV</span></h1>
+      <p class="intro">Registro de proyectos y decisiones de ingeniería, con una separación explícita entre documentación observada, declaración y prueba independiente.</p>
+      <p class="aviso-archivo"><b>Método:</b> <span class="et h">H</span> hecho comprobado y fechado · <span class="et d">D</span> declaración o capacidad descrita que no se auditó · <span class="et nv">NV</span> no verificado. Ver una afirmación en un README no prueba su rendimiento ni disponibilidad.</p>
+      <h2>Cuentas y atribución</h2>
       <div class="tabla">
-        {CUENTAS.map((c) => (
-          <div class="fila-arch">
-            <a href={c.href} target="_blank" rel="noopener"><b>{c.u}</b></a>
-            <span>{c.rol}</span>
-            <span class="mono">{c.d}</span>
-          </div>
-        ))}
+        {CUENTAS.map(c => <div class="fila-arch"><a href={c.href} target="_blank" rel="noopener noreferrer"><b>{c.u}</b></a><span>{c.d}</span><span class:list={['et', c.tag.toLowerCase()]}>{c.tag}</span></div>)}
       </div>
-      <p class="nota-arch">Las tres cuentas pertenecen al autor, confirmado por él. Un enlace de LinkedIn compartido no prueba identidad civil: la prueba es su declaración directa y el cruce de commits. <span class="et h">H</span></p>
-
-      <h2>Repositorios medidos</h2>
+      <p class="nota-arch">Los conteos corresponden a resultados públicos visibles de GitHub en este corte, no a un inventario permanente. La pertenencia de las cuentas es autodeclarada <span class="et d">D</span>; no acredita identidad civil.</p>
+      <h2>Proyectos y fuentes versionadas</h2>
       <div class="tabla">
-        {MEDIDO.map(([n, d, repo]) => (
-          <div class="fila-arch">
-            <a href={`https://github.com/JULIANJUAREZMX01/${repo}`} target="_blank" rel="noopener"><b>{n}</b></a>
-            <span class="mono">{d}</span>
-          </div>
-        ))}
+        {FUENTES.map(f => <div class="fila-arch"><a href={`https://github.com/JULIANJUAREZMX01/${f.repo}/blob/${f.rev}/README.md`} target="_blank" rel="noopener noreferrer"><b>{f.n}</b></a><span>{f.d} <span class="et d">D</span></span><span class="mono" title={f.rev}>{f.rev.slice(0,7)} <span class="et h">H: fuente</span></span></div>)}
       </div>
-      <p class="nota-arch">Conteos obtenidos de la API de GitHub el 3 de noviembre de 2026 vía cabecera de paginación sobre <code>main</code>. <span class="et h">H</span></p>
-
-      <h2>Siete repositorios privados</h2>
-      <p class="intro-chico">Se listan por nombre porque el autor lo autorizó. Su contenido no se publica ni se describe: son sistemas de clientes y operación interna.</p>
-      <p class="tags">{PRIVADOS.map((p) => <span class="tag">{p}</span>)}</p>
-
+      <p class="nota-arch">Los enlaces fijan revisiones públicas leídas en este corte. No se presentan conteos históricos de commits, pruebas, benchmarks ni despliegues como mediciones actuales. <span class="et nv">NV</span></p>
       <h2>Alias autodeclarados</h2>
-      <p class="tags">{ALIAS.map((a) => <span class="tag">{a}</span>)}</p>
-      <p class="nota-arch">El autor declara que estos alias le corresponden. No hay fuente independiente que los vincule, así que se registran como declaración, no como hecho. <span class="et d">D</span></p>
-
-      <h2>Cronología</h2>
+      <p class="tags">{ALIAS.map(a => <span class="tag">{a}</span>)}</p>
+      <p class="nota-arch">Son nombres y marcas declarados por el autor; no se afirma identidad legal, relación societaria ni vinculación con homónimos. <span class="et d">D</span></p>
+      <h2>Evolución del archivo</h2>
       <div class="crono">
-        {CRONO.map(([f, t, tag]) => (
-          <div class="crono-fila">
-            <span class="mono crono-fecha">{f}</span>
-            <span>{t} {tag === 'H' && <span class="et h">H</span>}</span>
-          </div>
-        ))}
+        <div class="crono-fila"><span class="mono crono-fecha">03-nov-2026</span><span>Primer corte documental histórico; sus métricas y cronología se conservan como antecedentes pendientes de verificación individual. <span class="et d">D</span></span></div>
+        <div class="crono-fila"><span class="mono crono-fecha">27-dic-2026</span><span>Archivo público accesible y fuentes README verificadas por revisión de Git. <span class="et h">H</span></span></div>
       </div>
-
       <h2>Lo que este archivo no hace</h2>
-      <div class="panel">
-        <p>No publica CURP, RFC, claves oficiales ni domicilios. No cruza homónimos de otros estados o países: existen registros de personas con el mismo nombre que no tienen vínculo probado con estas cuentas. No infiere rasgos psicológicos de fotografías, redes o código. No afirma autoría sobre materiales de origen desconocido.</p>
-        <p>Un archivo que promete más de lo que puede probar no es un archivo: es publicidad.</p>
-      </div>
-
+      <div class="panel"><p>El archivo público excluye identificadores oficiales, contraseñas, datos de contacto privados, domicilios, datos de clientes y referencias a repositorios no públicos. No diagnostica rasgos psicológicos, no atribuye obras desconocidas ni presenta demos como sistemas en producción.</p></div>
       <h2>Cómo citar</h2>
-      <p class="cita">Juárez, Julián / jaja.dev. «Archivo técnico: cuentas, repositorios y proyectos». Estado documentado al 3 de noviembre de 2026. Fuente: API de GitHub y declaraciones del autor.</p>
-
-      <p class="cta-row">
-        <a class="btn" href="https://github.com/JULIANJUAREZMX01" target="_blank" rel="noopener">Ver GitHub</a>
-        <a class="btn" href="/">Volver al portafolio</a>
-      </p>
+      <p class="cita">Juárez, Julián Alexander (JAJA.DEV). «Archivo técnico: cuentas, repositorios y proyectos». Corte {CORTE}. <a href="/archivo/">Archivo canónico</a>; fuentes públicas fechadas y declaraciones del autor, con alcance y límites explícitos.</p>
+      <p class="cta-row"><a class="btn" href="/repos/">Catálogo público</a><a class="btn" href="/multimedia/">Archivo creativo</a><a class="btn" href="/">Volver al portafolio</a></p>
     </section>
   </main>
 </Base>
