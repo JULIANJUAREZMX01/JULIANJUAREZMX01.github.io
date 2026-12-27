@@ -7,7 +7,7 @@ import { REPOS } from '@/data/repos';
 // páginas de impresión, bóveda, archivos ni aplicaciones de otros repos.
 export const GET: APIRoute = () => {
   const paths = [
-    '/', '/yo/', '/cv/', '/servicios/', '/logros/', '/archivo/', '/multimedia/',
+    '/', '/yo/', '/cv/', '/servicios/', '/logros/', '/archivo/', '/multimedia/', '/nexus/',
     '/kynicos/', '/diogenes/', '/repos/', '/proyectos/tni-aurora/',
     ...Object.keys(DETALLES).map(slug => '/proyectos/' + encodeURIComponent(slug) + '/'),
     ...REPOS.filter(r => r.estado !== 'privado').map(r => '/repos/' + encodeURIComponent(r.slug) + '/'),
