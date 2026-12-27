@@ -1,0 +1,59 @@
+---
+import Base from '@/layouts/Base.astro';
+
+type Work = { title: string; kind: 'audio' | 'video'; format: 'MP3' | 'MP4'; duration: string; src: string };
+const works: Work[] = [
+  { title: 'El rey del asfalto', kind: 'audio', format: 'MP3', duration: '2:35', src: '/multimedia/el_rey_del_asfalto.mp3' },
+  { title: 'Architects of the End', kind: 'audio', format: 'MP3', duration: '3:02', src: '/multimedia/architects_of_the_end%20(1).mp3' },
+  { title: 'Vidrios polarizados', kind: 'video', format: 'MP4', duration: '1:27', src: '/multimedia/vidrios_polarizados.mp4' },
+];
+---
+<Base title="Multimedia · DIÓJAJAS / KYNOS 24K · JAJA.DEV" description="Archivo de obras audiovisuales, música y experimentos creativos de DIÓJAJAS / KYNOS 24K, vinculado al portafolio JAJA.DEV. Fuentes separadas y reproducción bajo demanda.">
+  <main class="media-wrap">
+    <nav aria-label="Navegación del archivo"><a href="/">JAJA.DEV</a> <span aria-hidden="true">/</span> <a href="/archivo/">Archivo técnico</a> <span aria-hidden="true">/</span> Multimedia</nav>
+    <header class="media-hero">
+      <p class="label">ARCHIVO CREATIVO · DIÓJAJAS // KYNOS 24K</p>
+      <h1>Música, video y laboratorio creativo</h1>
+      <p>Una selección de obras de Julián Juárez y sus alias artísticos declarados por el autor. Se distinguen el material disponible y las obras cuya ingestión aún está pendiente.</p>
+      <p class="label">{works.length} archivos disponibles · reproducción bajo demanda</p>
+    </header>
+    <section aria-labelledby="obras">
+      <h2 id="obras">Colección disponible</h2>
+      <p>Archivos aportados por el autor en su Biblioteca ChatGPT. Son una muestra de respaldo, no una exportación de Gemini. Esta publicación no certifica de forma independiente la autoría musical.</p>
+      <div class="media-grid">
+        {works.map(work => (
+          <article class="media-card">
+            <p class="label">{work.kind === 'audio' ? 'AUDIO' : 'VIDEO'} · {work.format} · {work.duration}</p>
+            <h3>{work.title}</h3>
+            {work.kind === 'audio' ? (
+              <audio controls preload="none" aria-label={'Escuchar ' + work.title}><source src={work.src} type="audio/mpeg" />Tu navegador no puede reproducir este audio.</audio>
+            ) : (
+              <video controls playsinline preload="none" aria-label={'Ver ' + work.title}><source src={work.src} type="video/mp4" />Tu navegador no puede reproducir este video.</video>
+            )}
+            <a href={work.src} download>Descargar archivo original</a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section aria-labelledby="gemini" class="status">
+      <h2 id="gemini">Colección Gemini</h2>
+      <p>Inventario inicial: 30 tarjetas multimedia en la biblioteca del autor. Las pistas se incorporarán únicamente cuando se hayan exportado y verificado sus archivos reales. No se publican enlaces privados ni reproductores de archivos no disponibles.</p>
+      <p>El proyecto creativo utiliza los alias DIÓJAJAS y KYNOS 24K. Los renders, maquetas, versiones y masters se conservan como piezas diferenciadas; no se recrean originales ausentes.</p>
+    </section>
+  </main>
+</Base>
+<style>
+  .media-wrap { max-width: 74rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem; font-size: .9rem; margin-bottom: 2rem; }
+  .media-hero { padding: 2rem 0 1.5rem; border-bottom: 1px solid #334155; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: 1.08; max-width: 18ch; }
+  h2 { margin-top: 2rem; }
+  .label { font: .82rem/1.5 ui-monospace, monospace; letter-spacing: .05em; color: #94a3b8; }
+  .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem),1fr)); gap: 1rem; margin-block: 1.5rem; }
+  .media-card { background: #111827; border: 1px solid #334155; border-radius: .6rem; padding: 1rem; display: grid; gap: .7rem; align-content: start; }
+  .media-card h3 { margin: 0; }
+  audio, video { width: 100%; max-width: 100%; }
+  video { background: #090d16; min-height: 10rem; }
+  a { color: #7dd3fc; text-underline-offset: .18em; }
+  .status { border-top: 1px solid #334155; padding-top: 1rem; }
+</style>
