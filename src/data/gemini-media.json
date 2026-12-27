@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Sin Dueño Ni Collar",
+    "file": "sin-dueno-ni-collar-97e34c43.mp4",
+    "durationSeconds": 180.967,
+    "bytes": 10550337,
+    "sha256": "97e34c4384fb7a9c99583e3f473aa43506f158427a3983da257f464bb1618b52"
+  },
+  {
+    "title": "Ardió la Corona",
+    "file": "ardio-la-corona-2a0b1f2c.mp4",
+    "durationSeconds": 138.2,
+    "bytes": 8200942,
+    "sha256": "2a0b1f2c5f8c357519edcbb3350c00593df7d4603ae7de4800c167d6903e3eec",
+    "variant": 1
+  },
+  {
+    "title": "Ardió la Corona",
+    "file": "ardio-la-corona-047d4e42.mp4",
+    "durationSeconds": 141.833,
+    "bytes": 9850477,
+    "sha256": "047d4e42b415fc60cdc8508bae57b0d52a33014196e84fff859b82821bf10639",
+    "variant": 2
+  },
+  {
+    "title": "Ardió la Corona",
+    "file": "ardio-la-corona-0d079b87.mp4",
+    "durationSeconds": 138.5,
+    "bytes": 8371938,
+    "sha256": "0d079b87129ec591499b8f202ae29c60916d5ccf9eff3bbb7f4b71af58da46c3",
+    "variant": 3
+  }
+]
