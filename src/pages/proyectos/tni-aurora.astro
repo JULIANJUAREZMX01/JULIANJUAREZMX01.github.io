@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import { Content as Caso } from '@/data/tni-aurora.md';
+import { Content as Broker } from '@/data/broker-tiendas.md';
 
 const familias = [
   ['Bebidas', '#963e43'],
@@ -11,13 +12,17 @@ const familias = [
   ['Bajones de mi panadero', '#c29b63'],
 ];
 ---
-<Base title="TNI + Repostería Aurora · JAJA.DEV" description="Caso de estudio DACC: arquitectura de dos vitrinas, registro ADR, procedimientos de operación y evidencia verificable.">
+<Base title="Bróker de tiendas para Uber Eats y venta directa | JAJA.DEV" description="TNI, Aurora, Aborol y Cruzito City. Inventario compartido, operación de cocina y conciliación por tienda en un piloto de comercio local.">
   <main class="wrap">
     <p class="migaja"><a href="/#proyectos">← Volver al portafolio</a></p>
     <section class="bloque">
-      <p class="kicker">Caso de estudio · Comercio local · 24-dic-2026</p>
-      <h1>TNI + Repostería Aurora</h1>
-      <p class="intro">De la operación física al comercio digital. Dos vitrinas verificadas en demo, una arquitectura compartida y una experiencia de entrega diseñada por categoría.</p>
+      <p class="kicker">Caso de estudio / Comercio local / 27 dic 2026</p>
+      <h1>Bróker de tiendas para Uber Eats y venta directa</h1>
+      <p class="intro">Diseñé un flujo para coordinar cuatro marcas en una cocina de Cancún. Empieza por saber si puedo entregar una guajolota y termina con la conciliación de cada pedido.</p>
+      <p class="intro-chico"><a href="#primera-etapa">Ver las dos demos originales y su evidencia ↓</a></p>
+      <article class="caso"><Broker /></article>
+      <h2 id="primera-etapa">Primera etapa de TNI y Aurora</h2>
+      <p class="intro-chico">Archivo del 24 de diciembre de 2026. Estas métricas corresponden a las dos vitrinas iniciales.</p>
       <div class="detalle-metricas">
         <div class="metrica-item"><span class="mono">Vitrinas demo</span><b>2</b></div>
         <div class="metrica-item"><span class="mono">Pipelines exitosos</span><b>2</b></div>
