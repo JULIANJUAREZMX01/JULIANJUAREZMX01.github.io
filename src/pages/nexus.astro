@@ -1,0 +1,89 @@
+---
+import snapshot from '../../public/status.json?raw';
+import Base from '@/layouts/Base.astro';
+import '@/styles/nexus-lab.css';
+const projects = [
+  ['mueve','MueveCancún','Movilidad','Cómo calcular rutas en el navegador con Rust y WebAssembly cuando la conexión es irregular.'],
+  ['kalpixk','Kalpixk','Seguridad','Cómo analizar eventos de seguridad en el navegador y detectar señales que requieren revisión.'],
+  ['cantabria','Cantabria','Hotelería','Un sitio en cinco idiomas, un sistema de reservas y códigos QR para conectar al huésped con el hotel.'],
+  ['tni-aurora','Tiendas','Comercio local','Cómo coordinar TNI, Aurora, Aborol y Cruzito City en una cocina sin ofrecer dos veces la última pieza.'],
+  ['kynicos','KynicOS','Agentes','Cómo organizar tareas y herramientas de IA con memoria persistente y supervisión humana.'],
+  ['pekes','Mis Pekes','Educación','Cómo presentar una estancia infantil de Cancún y llevar a las familias de la información al contacto.'],
+];
+const tabs = [['mapa','Proyectos'],['sac','Simulador'],['pulso','Pulso'],['decisiones','Decisiones']];
+const repo = 'https://github.com/JULIANJUAREZMX01/';
+const home = repo+'JULIANJUAREZMX01.github.io/';
+const decisions = [
+  ['001-portafolio-estatico','¿Por qué publicar con Astro y GitHub Pages?','Una suspensión del alojamiento dejó mi portafolio fuera de línea. Con una compilación estática puedo servir los casos sin mantener un servidor de aplicaciones.'],
+  ['002-nexus-semantico','¿Qué conecta mis proyectos?','El mapa de la portada muestra cómo comparto tecnologías entre proyectos. Uso SVG para mantener el gráfico ligero y una lista de texto para consultar las conexiones.'],
+  ['003-cv-y-paginas-de-detalle','¿Por qué imprimir el CV desde la web?','La misma fuente alimenta el currículum en pantalla y su versión para imprimir. Así evito mantener un PDF separado.'],
+];
+const {checked_at,sitios} = JSON.parse(snapshot);
+const stamp = new Date(checked_at).toLocaleString('es-MX',{timeZone:'America/Cancun',dateStyle:'medium',timeStyle:'short'});
+const sites = [['muevecancun','MueveCancún','MueveCancun'],['kalpixk','Kalpixk','Wasm-Kalpixk_IA_DevOps'],['cantabria','Cantabria','cantabria-pms-demo'],['portafolio','JAJA.DEV','JULIANJUAREZMX01.github.io']];
+---
+<Base title="Nexus | Sistemas que siguen vivos · JAJA.DEV" description="Explora seis proyectos de Julián Juárez en Cancún, simula reservas entre dos tiendas y consulta disponibilidad y decisiones de arquitectura.">
+  <canvas id="flow" aria-hidden="true"></canvas><div class="nx-frame" aria-hidden="true"></div>
+  <main class="nx">
+    <div class="nx-top">
+      <a href="/" class="nx-brand" aria-label="Volver al portafolio JAJA.DEV">← JAJA.DEV <span>/ NEXUS</span></a>
+      <nav aria-label="Vistas de Nexus">{tabs.map(([id,name])=><a href={'#'+id} data-view={id}>{name}</a>)}</nav>
+      <button id="motion" hidden>Pausar fondo</button>
+    </div>
+    <section id="mapa" class="nx-map" data-page aria-label="Proyectos">
+      <div class="nx-title"><span class="eyebrow">Laboratorio interactivo / Cancún</span>
+        <h1>Sistemas que siguen <em>vivos.</em></h1>
+        <p>Elige un proyecto o prueba el simulador del centro.</p>
+      </div>
+      <div class="orbit" role="group" aria-label="Elegir proyecto">
+        <svg viewBox="0 0 400 320" aria-hidden="true">
+          <circle cx="200" cy="160" r="145"/><circle cx="200" cy="160" r="96"/>
+          {projects.map((_,i)=><path d="M200 160V17" transform={'rotate('+i*60+' 200 160)'}/>)}
+        </svg>
+        {projects.map(([slug,name],i)=><a href={'#'+slug} data-pick={slug} aria-controls={slug}
+          style={'left:'+(50+31*Math.sin(i*Math.PI/3))+'%;top:'+(50-39*Math.cos(i*Math.PI/3))+'%'}>{name}</a>)}
+        <a class="hub" href="#sac"><span aria-hidden="true">▶</span> Simular</a>
+      </div>
+      <div class="selection" aria-live="polite">
+        {projects.map(([slug,name,area,copy],i)=><article class="glass" id={slug} data-case>
+          <span class="eyebrow">0{i+1} / {area}</span><h2>{name}</h2><p>{copy}</p>
+          <a class="nx-action" href={'/proyectos/'+slug+'/'}>Ver caso completo →</a>
+          {slug==='tni-aurora' && <a href="#sac"> Probar reservas</a>}
+        </article>)}
+      </div>
+    </section>
+    <section id="sac" data-page>
+      <span class="eyebrow">Simulador SAC / Inventario compartido</span>
+      <h2>Seis piezas, dos tiendas</h2>
+      <p>Prueba las reservas en cualquier orden. Si el pedido supera las existencias, se rechaza completo.</p>
+      <div class="glass stock">
+        <div><strong><output id="qty">6</output> de 6 disponibles</strong><div class="pieces" aria-hidden="true">{Array.from({length:6},()=><i/>)}</div>
+          <p id="feedback" role="status">Elige qué tienda recibe el primer pedido.</p>
+          <button data-act="reset" disabled>Reiniciar prueba</button></div>
+        <div>{['Aborol','Aurora'].map((name,i)=><div class="shop"><strong>{name}</strong>
+          <button data-act={i} disabled>Reservar {4-i} piezas</button>
+          <button data-act={'cancel'+i} disabled>Cancelar<span class="nx-sr"> reserva de {name}</span></button></div>)}</div>
+      </div>
+      <p>Simulación local con datos ficticios. Cada tienda tiene un pedido de prueba. Repetirlo conserva el resultado original. Reinicia para probar otro orden.</p>
+      <a href="/proyectos/tni-aurora/">Leer el caso de las cuatro tiendas →</a>
+      <ol id="history" aria-label="Historial de reservas"></ol>
+      <noscript>Activa JavaScript para probar las reservas.</noscript>
+    </section>
+    <section id="pulso" data-page>
+      <span class="eyebrow">Pulso / Control semanal</span><h2>¿Qué sitios responden?</h2>
+      <p>Última comprobación del portafolio el {stamp}, hora de Cancún. La respuesta HTTP comprueba la dirección, no todas las funciones del sitio.</p>
+      <div class="glass">{sites.map(([key,name,slug])=><div class="site"><a href={sitios[key]?.url}>{name} ↗</a>
+        <span class:list={{online:sitios[key]?.vivo}}>{sitios[key]?.http?'HTTP '+sitios[key].http:'Sin respuesta'}</span>
+        <a href={repo+slug+'/commits/'}>Ver commits ↗</a></div>)}</div>
+      <p><a href="/status.json">Consultar registro HTTP</a></p>
+    </section>
+    <section id="decisiones" data-page>
+      <span class="eyebrow">Arquitectura / ADR</span><h2>Por qué lo construí así</h2>
+      {decisions.map(([id,title,desc])=><details class="glass"><summary>{title}</summary><p>{desc}</p>
+        <a href={home+'blob/main/docs/adr/ADR-'+id+'.md'}>Leer decisión en GitHub ↗</a></details>)}
+      <a href="/archivo/">Explorar archivo técnico →</a>
+    </section>
+    <footer><a href="/#nexus">Mapa de tecnologías ↗</a><span id="engine"></span></footer>
+  </main>
+  <script>import '@/client/nexus-lab';</script>
+</Base>
